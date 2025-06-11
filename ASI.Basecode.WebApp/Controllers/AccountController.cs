@@ -131,6 +131,7 @@ namespace ASI.Basecode.WebApp.Controllers
             }
             catch(Exception ex)
             {
+                _logger.LogError(ex, "An error occurred in the account controller.");
                 TempData["ErrorMessage"] = Resources.Messages.Errors.ServerError;
             }
             return View();
