@@ -1,35 +1,73 @@
-# C# BaseCode
-## _ASI Bridge/JumpStart Program BaseCode_
+# 📚 SkillStacker
 
-This is the base code that will be used during the bridge and jumpstart program.
-```
-```
-## Installation
-1.  Open the `.sln` file.
-    _※Use Visual Studio 2022_
-2.  Change connection strings on the `appsettings.json` base on your server
-3.  Set `ASI.Basecode.WebApp` as the Startup project.
-4.  Clean and ReBuild the solution.
+**SkillStacker** is a C# web application developed for the **Alliance Software Inc. Summer Bridge Program**. It serves as the **admin-side interface** of a knowledge site, allowing administrators to manage users, trainings, and related content.
 
-## Code Structure
+---
 
-- `ASI.Basecode.Data`
-    - This project contains the repositories and other logics that involves with database.
-    - Make sure that the repository is for db processing only.
-    - If it involves additional logic, move the logic into the service file.
-- `ASI.Basecode.Resources`
-    - This project is dedicated to storing messages, labels, and other resources used by the website.
-    - It serves as a centralized location for managing static content that is displayed to users.
-    - Store all messages, labels, translations, and any non-code assets required for the site in this project.
-- `ASI.Basecode.Services`
-    - This project contains the services and other processing logics before connecting to the repository.
-    - This can also contains classes that can be use by the WebApp project with/without db processing.
-- `ASI.Basecode.WebApp`
-    - This project contains the main codes especially the `Controllers` and `Views`.
-    - This is where you put the connection logic to the APIs.
-    - Make sure that the controllers are clean and no other logic should involve.
-    - If it involves additional logic, move the logic into the service file.
-```
-```
+## 🚀 Project Overview
 
-# SkillStacker
+SkillStacker enables basic **CRUD (Create, Read, Update, Delete)** operations for:
+- User accounts
+- Training categories
+- Trainings and their topics
+
+It is built using:
+- **.NET 6.0** (C#)
+- **Razor Pages** for front-end rendering
+- **SQL Server Management Studio (SMSS)** for database operations
+
+---
+
+## 🔐 Features
+
+- Login
+    - Login Page
+    - Forgot/Change Password
+- Master Screens
+    - User Master
+      - List
+      - Add
+      - Edit
+      - Delete
+      - View
+    - Training Category
+      - List
+      - Add
+      - Edit
+      - Delete
+      - View
+        - Trainings List
+    - Trainings
+      - List
+      - Add
+        - Topic
+            - Add
+            - Edit
+            - Delete
+            - View
+      - Edit
+      - Delete
+      - Search Training
+      - View Training
+      - Rate Training
+
+---
+
+## 🛠️ Tech Stack
+
+- **.NET 6.0 / C#**
+- **Razor Pages**
+- **Entity Framework Core**
+- **SQL Server Management Studio (SMSS)**
+
+---
+
+## 📌 Scope
+
+This project implements the **admin-side only**, based on the provided functional specifications. It does not include the public-facing or end-user components of a typical knowledge platform.
+
+---
+
+## 🤝 Acknowledgments
+
+Developed as part of the **Summer Bridge Program** under the guidance of mentors from **Alliance Software Inc.**
