@@ -21,7 +21,7 @@ namespace ASI.Basecode.Services.Services
             _mapper = mapper;
             _repository = repository;
         }
-
+            
         public LoginResult AuthenticateUser(string userId, string password, ref User user)
         {
             user = new User();
