@@ -30,30 +30,30 @@ namespace ASI.Basecode.Data.Repositories
 
         public IQueryable<Category> GetCategoriesByName(string name)
         {
-            return this.GetDbSet<Category>().Where(category => category.name.Contains(name)).AsQueryable();
+            return this.GetDbSet<Category>().Where(category => category.Name.Contains(name)).AsQueryable();
         }
 
-        public Category GetCategoryById(string categoryId)
+        public Category GetCategoryById(int categoryId)
         {
-            return this.GetDbSet<Category>().Where(category => category.categoryId == categoryId).FirstOrDefault();
+            return this.GetDbSet<Category>().Where(category => category.CategoryId == categoryId).FirstOrDefault();
         }
 
-        public void UpdateCategory(string id, Category newData)
+        public void UpdateCategory(int categoryId, Category newData)
         {
-            var existing = this.GetDbSet<Category>().FirstOrDefault(category => category.categoryId == id);
+            var existing = this.GetDbSet<Category>().FirstOrDefault(category => category.CategoryId == categoryId);
             if (existing != null)
             {
-                existing.name = newData.name;
-                existing.description = newData.description;
-                existing.updatedAt = DateTime.UtcNow;
+                existing.Name = newData.Name;
+                existing.Description = newData.Description;
+                existing.UpdatedAt = DateTime.UtcNow;
 
                 UnitOfWork.SaveChanges();
             }
         }
 
-        public void DeleteCategory(string categoryId)
+        public void DeleteCategory(int categoryId)
         {
-            var category = this.GetDbSet<Category>().FirstOrDefault(category => category.categoryId == categoryId);
+            var category = this.GetDbSet<Category>().FirstOrDefault(category => category.CategoryId == categoryId);
             this.GetDbSet<Category>().Remove(category);
             UnitOfWork.SaveChanges();
         }

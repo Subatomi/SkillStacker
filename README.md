@@ -12,7 +12,7 @@ SkillStacker enables basic **CRUD (Create, Read, Update, Delete)** operations fo
 - Trainings and their topics
 
 It is built using:
-- **.NET 6.0** (C#)
+- **.NET 9.0** (C#)
 - **Razor Pages** for front-end rendering
 - **SQL Server Management Studio (SMSS)** for database operations
 
@@ -55,7 +55,7 @@ It is built using:
 
 ## 🛠️ Tech Stack
 
-- **.NET 6.0 / C#**
+- **.NET 9.0 / C#**
 - **Razor Pages**
 - **Entity Framework Core**
 - **SQL Server Management Studio (SMSS)**

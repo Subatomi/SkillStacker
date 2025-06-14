@@ -10,11 +10,9 @@ namespace ASI.Basecode.Data.Interfaces
     public interface ICategoryRepository
     {
         IQueryable<Category> GetAll();
+        Category GetCategoryById(int categoryId);
         void AddCategory(Category category);
-
-        Category GetCategoryById(string categoryId);
-
-        void UpdateCategory(string categoryId, Category newData);
-        void DeleteCategory(string categoryId);
+        void UpdateCategory(int categoryId, Category newData);
+        void DeleteCategory(int categoryId);
     }
 }

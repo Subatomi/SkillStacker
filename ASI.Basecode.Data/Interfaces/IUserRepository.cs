@@ -10,7 +10,11 @@ namespace ASI.Basecode.Data.Interfaces
     public interface IUserRepository
     {
         IQueryable<User> GetUsers();
-        bool UserExists(string userId);
+        User GetUserById(int userId);
+        User GetUserByEmail(string email);
         void AddUser(User user);
+        void Update(User user);
+        void Delete(int id);
+        bool UserExists(int userId);
     }
 }

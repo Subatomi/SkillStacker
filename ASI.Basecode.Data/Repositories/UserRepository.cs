@@ -21,7 +21,17 @@ namespace ASI.Basecode.Data.Repositories
             return this.GetDbSet<User>();
         }
 
-        public bool UserExists(string userId)
+        public User GetUserById(int userId)
+        {
+            return this.GetDbSet<User>().FirstOrDefault(x => x.UserId == userId);
+        }
+
+        public User GetUserByEmail(string email)
+        {
+            return this.GetDbSet<User>().FirstOrDefault(x => x.Email == email);
+        }
+
+        public bool UserExists(int userId)
         {
             return this.GetDbSet<User>().Any(x => x.UserId == userId);
         }
@@ -32,5 +42,15 @@ namespace ASI.Basecode.Data.Repositories
             UnitOfWork.SaveChanges();
         }
 
+        public void Update(User user)
+        {
+            this.SetEntityState(user, Microsoft.EntityFrameworkCore.EntityState.Modified);
+            UnitOfWork.SaveChanges();
+        }
+
+        public void Delete(int userId)
+        {
+            this.SetEntityState(new User { UserId = userId }, Microsoft.EntityFrameworkCore.EntityState.Deleted);
+        }
     }
 }

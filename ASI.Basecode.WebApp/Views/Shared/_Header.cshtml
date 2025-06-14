@@ -1,4 +1,4 @@
-﻿@using Microsoft.AspNetCore.Http
+﻿﻿@using Microsoft.AspNetCore.Http
 @inject IHttpContextAccessor HttpContextAccessor
 <header class="@((ViewBag.LoginView == true) ? "hide-navbar" : "")">
     <div class="logosec hover-pointer">
@@ -14,6 +14,12 @@
                      class="dpicn hover-pointer"
                      alt="dp">
             </div>
+
+            <div>
+                <a class="nav-link text-dark" asp-area="" asp-controller="Categories" asp-action="Index">Training Categories</a>
+            </div>
+
+
             <div class="dropdown">
                 <ul>
                     <li>
